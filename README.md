@@ -13,6 +13,8 @@
 
 到 [Releases](https://github.com/Elysia9527-1/BetterGI-Cyrene/releases) 下载 `BetterGI-Cyrene-Setup-*.exe` 安装即可。
 
+- 已经装过旧版：下 `BetterGI-Cyrene-Update-*.zip`，解压覆盖到安装目录（User 目录别动），按包里的 delete-list.txt 删掉多余文件
+
 - 默认安装位置：`%LOCALAPPDATA%\Programs\BetterGI-Cyrene`（程序要在自己目录里写 `User`、`log`、`Repos`，所以没往 Program Files 里塞）
 - 会创建开始菜单与桌面快捷方式，自带卸载程序
 - 安装包里**已经带着脚本仓库**（`Repos` 目录），装完直接订阅，第一次更新只是增量
@@ -32,7 +34,7 @@
 | 8 | 皮肤切换 | 配置 → 皮肤：昔涟粉 / 星夜蓝 / 樱花绯，切换立刻生效 |
 | 9 | 一键出包 | `build-cyrene.ps1` |
 | 10 | 增量更新包 | `make-update-package.ps1` |
-| 11 | GitHub Actions | `.github/workflows/build.yml`（源码在仓库里才会构建） |
+| 11 | GitHub Actions | 工作流放在 `.github/workflows-disabled/build.yml`（本机令牌没有 `workflow` 权限，改用网页改名启用；源码在仓库里才会构建） |
 
 ## 视觉
 
