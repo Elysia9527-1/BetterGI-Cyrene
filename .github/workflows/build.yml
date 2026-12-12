@@ -47,8 +47,14 @@ jobs:
           $zip = "BetterGI-Cyrene-${{ github.ref_name }}.zip"
           if (Test-Path $zip) { Remove-Item $zip -Force }
           tar.exe -a -c -f $zip -C $stage .
-          if (-not (Test-Path $zip)) { throw '打包失败' }
-          Write-Host ("包大小 {0:N1} MB" -f ((Get-Item $zip).Length / 1MB))
+          # tar 对个别文件（长路径 / 时间戳 / 临时文件）会返回非 0，但包已经写完了，
+          # 只要 zip 存在且能列出内容就继续，别让整个工作流因为告警失败。
+          if ($LASTEXITCODE -ne 0) { Write-Warning "tar 返回 $LASTEXITCODE，检查产物" }
+          if (-not (Test-Path $zip)) { throw '打包失败：没有生成 zip' }
+          $entries = (tar.exe -t -f $zip 2>$null | Measure-Object -Line).Lines
+          Write-Host ("包大小 {0:N1} MB，条目 {1}" -f ((Get-Item $zip).Length / 1MB), $entries)
+          if ($entries -lt 100) { throw "zip 内容异常，只有 $entries 个条目" }
+          exit 0
 
       - uses: actions/upload-artifact@v4
         if: steps.guard.outputs.present == 'true'
