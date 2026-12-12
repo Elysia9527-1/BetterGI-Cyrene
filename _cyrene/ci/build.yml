@@ -1,0 +1,52 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查源码是否在仓库里
+        id: guard
+        shell: pwsh
+        run: |
+          if (Test-Path 'BetterGenshinImpact/BetterGenshinImpact.csproj') {
+            'present=true' >> $env:GITHUB_OUTPUT
+          } else {
+            'present=false' >> $env:GITHUB_OUTPUT
+            Write-Host '仓库里没有源码（只分发安装包），跳过构建。'
+          }
+
+      - uses: actions/setup-dotnet@v4
+        if: steps.guard.outputs.present == 'true'
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: 还原并发布
+        if: steps.guard.outputs.present == 'true'
+        shell: pwsh
+        run: |
+          dotnet publish BetterGenshinImpact/BetterGenshinImpact.csproj `
+            -c Release -p:PublishProfile=FolderProfile -v m
+
+      - name: 打包成 zip
+        if: steps.guard.outputs.present == 'true'
+        shell: pwsh
+        run: |
+          $stage = 'BetterGenshinImpact/bin/Release/net10.0-windows10.0.22621.0/win-x64/publish'
+          if (-not (Test-Path $stage)) { throw "找不到发布目录：$stage" }
+          Get-ChildItem $stage -Recurse -Include '*.pdb','*.xml' -File | Remove-Item -Force -ErrorAction SilentlyContinue
+          Compress-Archive -Path "$stage/*" -DestinationPath "BetterGI-Cyrene-${{ github.ref_name }}.zip" -CompressionLevel Optimal
+
+      - uses: actions/upload-artifact@v4
+        if: steps.guard.outputs.present == 'true'
+        with:
+          name: BetterGI-Cyrene
+          path: BetterGI-Cyrene-*.zip
+          retention-days: 7
