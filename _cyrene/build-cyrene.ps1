@@ -1,7 +1,7 @@
 ﻿# build-cyrene.ps1 — 昔涟版一键出包
 # 用法：
 #   .\build-cyrene.ps1                        # 编译 + 打包安装程序（版本取 csproj 当前值）
-#   .\build-cyrene.ps1 -Version 0.68.0-cyrene.9
+#   .\build-cyrene.ps1 -Version 1.0.1
 #   .\build-cyrene.ps1 -SkipInstaller         # 只 publish，不打包 exe
 
 [CmdletBinding()]
@@ -45,18 +45,19 @@ Write-Host '-- dotnet publish' -ForegroundColor Cyan
 & $dotnet publish $proj -c $Configuration -p:PublishProfile=FolderProfile -v m
 if ($LASTEXITCODE -ne 0) { throw 'publish 失败' }
 
-$publish = Join-Path $repo 'bin\x64\Release\net10.0-windows10.0.22621.0\publish\win-x64'
-if (-not (Test-Path $publish)) { throw "找不到 publish 输出：$publish" }
+# 变量名不能叫 $publish：PowerShell 不区分大小写，会盖掉上面的 [switch]$Publish
+$publishDir = Join-Path $repo 'bin\x64\Release\net10.0-windows10.0.22621.0\publish\win-x64'
+if (-not (Test-Path $publishDir)) { throw "找不到 publish 输出：$publishDir" }
 
 # 1.5) 同步到出包目录
 # 注意：PublishSingleFile 的 publish 目录里只有 exe，Assets/GameTask/runtimes 是运行时资源，
 # 必须留在 stage 里，所以这里只能用 /E 增量覆盖，绝不能 /MIR 清空。
 Write-Host "-- 同步到 $stage" -ForegroundColor Cyan
 $excludeDirs = @("$stage\User", "$stage\log", "$stage\Repos")
-& robocopy $publish $stage /E /XF 'BetterGI.exe' /XD @excludeDirs /NFL /NDL /NJH /NJS /R:1 /W:1 | Out-Null
+& robocopy $publishDir $stage /E /XF 'BetterGI.exe' /XD @excludeDirs /NFL /NDL /NJH /NJS /R:1 /W:1 | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "robocopy 同步失败（$LASTEXITCODE）" }
 
-Copy-Item (Join-Path $publish 'BetterGI.exe') (Join-Path $stage 'BetterGI.exe') -Force
+Copy-Item (Join-Path $publishDir 'BetterGI.exe') (Join-Path $stage 'BetterGI.exe') -Force
 
 # 单文件 exe 里只有托管程序集，native 库（onnxruntime / OpenCv / git2 / Skia…）和
 # Assets、GameTask 这类运行时资源都得在旁边放好，否则一启动就崩（0xe0434352）。

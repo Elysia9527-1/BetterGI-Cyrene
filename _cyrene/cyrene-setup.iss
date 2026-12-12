@@ -1,8 +1,8 @@
-; 昔涟 BetterGI · 私人自用版 安装脚本（Inno Setup 6）
+﻿; 昔涟 BetterGI · 私人自用版 安装脚本（Inno Setup 6）
 ; 编译：ISCC.exe /Qp cyrene-setup.iss
 
 #define MyAppName "昔涟 BetterGI"
-#define MyAppVersion "0.68.0-cyrene.8"
+#define MyAppVersion "1.0.0"
 #define MyAppPublisher "Elysia9527-1"
 #define MyAppURL "https://github.com/Elysia9527-1/BetterGI-Cyrene"
 #define MyAppExeName "BetterGI.exe"
@@ -33,11 +33,11 @@ WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 ShowLanguageDialog=no
-VersionInfoVersion=0.68.0.8
+VersionInfoVersion=1.0.0.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} 安装程序
 VersionInfoProductName={#MyAppName}
-VersionInfoProductVersion=0.68.0
+VersionInfoProductVersion=1.0.0
 
 [Languages]
 Name: "cn"; MessagesFile: "E:\bgi-src\_cyrene\dist\ChineseSimplified.isl"

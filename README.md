@@ -1,141 +1,138 @@
-# 昔涟 BetterGI · 往昔的涟漪
+<div align="center">
+  <h1 align="center">
+    <a href="https://www.bettergi.com/"><img src="https://img.alicdn.com/imgextra/i4/2042484851/O1CN016PuRSW1lhoOl4tcHS_!!2042484851.png" width="190"></a>
+    <br/>
+    <a href="https://www.bettergi.com/">BetterGI</a>
+  </h1>
+  <a href="https://trendshift.io/repositories/5269" target="_blank"><img src="https://trendshift.io/api/badge/repositories/5269" alt="babalae%2Fbetter-genshin-impact | Trendshift" style="width: 200px; height: 46px;" width="250" height="46"/></a>
+</div>
 
-把 [BetterGI](https://github.com/babalae/better-genshin-impact) 改造成**私人自用**的版本：粉紫色的界面、换了名字的菜单、预置好的脚本仓库，还有一条会说话的昔涟。
+<br/>
 
-> 本仓库是改版后的**完整源码**，不是只放安装包的壳子。安装包在 [Releases](../../releases) 里。
+<div align="center">
+  <a href="https://dotnet.microsoft.com/zh-cn/download/dotnet/latest/runtime"><img alt="Windows" src="https://img.shields.io/badge/platform-Windows-blue?logo=windowsxp&style=flat-square&color=1E9BFA" /></a>
+  <a href="https://github.com/babalae/better-genshin-impact/releases"><img alt="下载数" src="https://img.shields.io/github/downloads/babalae/better-genshin-impact/total?logo=github&style=flat-square&color=1E9BFA"></a>
+  <a href="https://github.com/babalae/better-genshin-impact/releases"><img alt="Release" src="https://img.shields.io/github/v/release/babalae/better-genshin-impact?logo=visualstudio&style=flat-square&color=1E9BFA"></a>
+</div>
 
----
+<br/>
 
-## 这是什么
 
-上游 BetterGI 是一个原神自动化工具（一条龙、自动拾取、自动剧情、地图追踪……）。这里保留它全部的能力，只把“我天天要看到的那一层”换成自己喜欢的样子：
+<div align="center">
+🌟 点一下右上角的 Star，Github 主页就能收到软件更新通知了哦~
+</div>
 
-- 登录打开就是**昔涟粉**，背景是那张粉色玻璃房间
-- 菜单、按钮、提示全部换成了昔涟的说法（启程 / 涟漪触发 / 往昔循环 / 星轨脚本 / 星图追踪 / 回响录制 / 星工坊 / 星讯 / 配置）
-- 检查更新、兑换码推送、订阅脚本自动同步这些**跟上游服务器有关**的东西全部摘掉，改成读本仓库的 Release
-- 加了几件自用的小东西：语音念一句话、到点自动跑一轮、配置整个搬走、皮肤换色
+<div align="center">
+    <img src="https://img.alicdn.com/imgextra/i1/2042484851/O1CN01OL1E1v1lhoM7Wdmup_!!2042484851.gif" alt="Star" width="186" height="60">
+  </a>
+</div>
 
----
+<br/>
+
+[English](./Docs/i18n/README.en-US.md) | [中文](./Docs/i18n/README.zh-CN.md) | [繁體中文](./Docs/i18n/README.zh-TW.md) | [日本語](./Docs/i18n/README.ja-JP.md)  
+BetterGI · 更好的原神， 一个基于计算机视觉技术，意图让原神变的更好的项目。
+
+## 功能
+* 实时任务
+  * [自动拾取](https://www.bettergi.com/feats/timer/pick.html)：遇到可交互/拾取内容时自动按 <kbd>F</kbd>，支持黑白名单配置
+  * [自动剧情](https://www.bettergi.com/feats/timer/skip.html)：快速点击过剧情、自动选择选项、自动提交物品、关闭弹出书页等
+    * 与凯瑟琳对话时有橙色选项会 [自动领取「每日委托」奖励](https://www.bettergi.com/feats/timer/skip.html#%E8%87%AA%E5%8A%A8%E9%A2%86%E5%8F%96%E3%80%8E%E6%AF%8F%E6%97%A5%E5%A7%94%E6%89%98%E3%80%8F%E5%A5%96%E5%8A%B1)、[自动重新派遣](https://www.bettergi.com/feats/timer/skip.html#%E8%87%AA%E5%8A%A8%E9%87%8D%E6%96%B0%E6%B4%BE%E9%81%A3)
+  * [自动邀约](https://www.bettergi.com/feats/timer/skip.html#%E8%87%AA%E5%8A%A8%E9%82%80%E7%BA%A6)：自动剧情开启的情况下此功能才会生效，自动选择邀约选项
+  * [快速传送](https://www.bettergi.com/feats/timer/tp.html)：在地图上点击传送点，或者点击后出现的列表中存在传送点，会自动点击传送点并传送
+  * [半自动钓鱼](https://www.bettergi.com/feats/timer/fish.html)：AI 识别自动抛竿，鱼上钩时自动收杆，并自动完成钓鱼进度
+* 独立任务
+  * [全自动七圣召唤](https://www.bettergi.com/feats/task/tcg.html)：帮助你轻松完成七圣召唤角色邀请、每周来客挑战等 PVE 内容
+  * [自动伐木](https://www.bettergi.com/feats/task/felling.html)：自动 <kbd>Z</kbd> 键使用「王树瑞佑」，利用上下线可以刷新木材的原理，挂机刷满一背包的木材
+  * [自动秘境](https://www.bettergi.com/feats/task/domain.html)：全自动秘境挂机刷体力，自动循环进入秘境开启钥匙、战斗、走到古树并领取奖励
+  * [自动幽境危战](https://www.bettergi.com/feats/task/stygian.html)：自动传送并前往幽境危战，主要用于难度三刷圣遗物
+  * [全自动钓鱼](https://www.bettergi.com/feats/task/fish.html)：在出现钓鱼 <kbd>F</kbd> 按钮的位置面向鱼塘，然后启动全自动钓鱼，启动后程序会自动完成钓鱼，并切换白天和晚上
+  * [自动地脉花](https://www.bettergi.com/feats/task/leyline.html)：自动连续刷地脉花，支持绝大部分地脉花位置。
+  * [自动音游](https://www.bettergi.com/feats/task/music.html)：一键自动完成千音雅集的专辑，快速获取成就
+  * [自动烹饪](https://www.bettergi.com/feats/task/cook.html)：自动在完美区域完成食物烹饪
+  * [自动分解圣遗物](https://www.bettergi.com/feats/task/artifactSalvage.html)：支持 **快速分解** 和 **按匹配规则的圣遗物分解**
+* 全自动
+  * [一条龙](https://github.com/babalae/better-genshin-impact/issues/846)：一键完成日常（使用历练点），并领取奖励
+  * [自动采集/挖矿/锄地](https://www.bettergi.com/feats/autos/pathing.html)：通过左上角小地图的识别，完成自动采集、挖矿、锄地等功能
+  * [键鼠录制](https://www.bettergi.com/feats/autos/kmscript.html)：可以录制回放当前的键鼠操作，建议配合调度器使用
+* 操控辅助
+  * [那维莱特转圈](https://www.bettergi.com/feats/macro/other.html#%E9%82%A3%E7%BB%B4%E8%8E%B1%E7%89%B9-%E8%BD%AC%E5%9C%88%E5%9C%88)：设置快捷键后，长按可以不断水平旋转视角（当然你也可以用来转草神）
+  * [快速圣遗物强化](https://www.bettergi.com/feats/macro/other.html#%E5%9C%A3%E9%81%97%E7%89%A9%E4%B8%80%E9%94%AE%E5%BC%BA%E5%8C%96)：通过快速切换“详情”、“强化”页跳过圣遗物强化结果展示，快速+20
+  * [商店一键购买](https://www.bettergi.com/feats/macro/other.html#%E4%B8%80%E9%94%AE%E8%B4%AD%E4%B9%B0)：可以快速以满数量购买商店中的物品，适合快速清空活动兑换，尘歌壶商店兑换等
+* [**……**](https://www.bettergi.com/doc.html)
+
+<div align="center">
+  <img src="https://github.com/babalae/better-genshin-impact/assets/15783049/57ab7c3c-709a-4cf3-8f64-1c78764c364c"/>
+  <p>自带一个遮罩窗口覆盖在游戏界面上，用于显示日志和图像识别结果</p>
+</div>
+
+## 截图
+
+![0 59 1](https://github.com/user-attachments/assets/a65aafe9-d8d7-4ffb-8cdc-9939c2fb3bdf)
+
 
 ## 下载
 
-| 文件 | 说明 |
-| --- | --- |
-| `BetterGI-Cyrene-Setup-<版本>.exe` | 安装包，双击装完就能用 |
-| `BetterGI-Cyrene-Update-<版本>.zip` | 增量更新包，解压覆盖到安装目录 |
+> [!NOTE]
+> 下载地址：[⚡Github 下载](https://github.com/babalae/better-genshin-impact/releases)
+> 
+> 不知道下载哪个？第一次使用？请看：[快速上手](https://www.bettergi.com/quickstart.html) ， 遇到问题请先看：[常见问题](https://www.bettergi.com/faq.html)
 
-系统要求：Windows 10 1809 以上 / Windows 11，x64。安装包自带运行时，不需要额外装 .NET。
+最新测试版本可以从自动构建中获取： [![](https://github.com/babalae/better-genshin-impact/actions/workflows/publish.yml/badge.svg)](https://github.com/babalae/better-genshin-impact/actions/workflows/publish.yml)
+或者从CNB上直接下载（速度快）：[CNB Releases](https://cnb.cool/bettergi/better-genshin-impact/-/releases)
 
----
+## 使用方法
+由于图像识别比较吃性能，低配置电脑可能无法正常使用部分功能。
 
-## 和上游的差别
+推荐的电脑配置至少能够中画质60帧流畅游玩原神，否则部分功能的使用体验会较差。
 
-### 界面
+你的系统需要满足以下条件：
+  * Windows 10 或更高版本的64位系统
+  * 发布包已自带 .NET 10 运行时，无需额外安装
 
-| 项目 | 上游 | 这里 |
-| --- | --- | --- |
-| 程序名 | BetterGI | 昔涟 BetterGI · 往昔的涟漪 |
-| 主色 | 蓝色 `#4F7EDB` | 昔涟粉 `#F5A8C9`（另有两套：星夜蓝 / 樱花绯） |
-| 主窗口背景 | 可自定义 | 内置昔涟立绘，遮罩与卡片按图重新配过 |
-| 首页横幅 | 上游宣传图 | 同图裁出来的专用横幅，标题压在左侧白墙上 |
-| 托盘 / 图标 | 上游 | 星芒图标，多尺寸 ico |
+**⚠️注意：**
+1. 窗口大小变化、切换游戏分辨率、切换显示器的时候请重启本软件。
+2. 不支持任何画面滤镜（HDR、N卡滤镜等）。游戏亮度请保持默认。
+3. 当前只支持 `16:9` 的分辨率，推荐在 `1920x1080` 窗口化游戏下使用。
+4. **模拟操作部分可能被部分安全软件拦截，请加入白名单。已知360或者自定义规则WD会拦截部分类型的模拟点击**
 
-### 功能
+**打开软件以后，在“启动”页选择好截图方式，点击启动按钮就可以享受 BetterGI 带来的便利了！**
 
-- **脚本仓库**：预置“汐日仓库”，LibGit2 拉取，自动在直连与系统代理之间切换
-- **检查更新**：只认本仓库 Release，不再访问上游服务器
-- **语音联动**：启动、结束、一条龙跑完时念一句，接本机 GPT-SoVITS（没开服务就安静跳过）
-- **定时循环**：每天 HH:mm 自动跑一次，跑完自动停
-- **配置搬家**：把整个 `User` 目录导出成一个 zip，换电脑导入即可
-- **皮肤切换**：三种配色即时生效，不用重启
-- **去掉的东西**：兑换码推送、订阅脚本自动同步、插件入口、任务队列页、一条龙页、账号记录的相关入口
+详细使用指南请看：[快速上手](https://www.bettergi.com/quickstart.html)
 
-### 构建与发布
+具体功能效果与使用方式见：[文档](https://www.bettergi.com/doc.html)
 
-- `_cyrene\build-cyrene.ps1`：一键 编译 → 发布 → 打安装包 → 打增量包，`-Publish` 直接传 Release
-- 仓库带一个 GitHub Actions：**没有源码提交时自动跳过**，只有真的推了代码才构建
+## FAQ
+* 为什么需要管理员权限？
+  * 因为游戏是以管理员权限启动的，软件不以管理员权限启动的话没有权限模拟鼠标点击。
+* 会不会封号？
+  * 理论上不会被封。 **BetterGI 不会做出任何修改游戏文件、读写游戏内存等任何危害游戏本体的行为，单纯依靠视觉算法和模拟操作实现。** 但是mhy是自由的，用户条款上明确说明第三方软件/模拟操作是封号理由之一。当前方案还是存在被检测的可能。只能说请低调使用，请不要跳脸官方。
+* [更多常见问题...](https://www.bettergi.com/faq.html)
 
----
+## 致谢
 
-## 快速开始
+本项目的完成离不开以下项目：
+* [Yap](https://github.com/Alex-Beng/Yap)
+* [genshin-woodmen](https://github.com/genshin-matrix/genshin-woodmen)
+* [Fischless](https://github.com/genshin-matrix/Fischless)
+* [MicaSetup](https://github.com/lemutec/MicaSetup)
+* [cvAutoTrack](https://github.com/GengGode/cvAutoTrack)
+* [genshin_impact_assistant](https://github.com/infstellar/genshin_impact_assistant)
+* [HutaoFisher](https://github.com/myHuTao-qwq/HutaoFisher)
+* [minimap](https://github.com/tignioj/minimap)
+* [kachina-installer](https://github.com/YuehaiTeam/kachina-installer)
 
-1. 装好，第一次打开会弹一个欢迎框，点“确定”就行
-2. 首页点「涟漪截图器，启动♪」——不启动它，其它功能都不会醒
-3. 左边「星轨脚本 → 脚本仓库」，选渠道，点「一键更新订阅」
-4. 「配置 → 皮肤」可以换配色；「配置 → 配置搬家」可以把整套设置打包带走
+另外特别感谢 [@Lightczx](https://github.com/Lightczx) 和 [@emako](https://github.com/emako) 对本项目的指导与贡献
 
----
+## 开发者
 
-## 从源码构建
+格式化：[CodeMaid.config](CodeMaid.config)、[Settings.XamlStyler](Settings.XamlStyler)；<br>
 
-需要：
+[如何编译项目？](BetterGenshinImpact/README.md)
 
-- .NET SDK 10（`dotnet --version` 能看到 10.x）
-- [Inno Setup 6](https://jrsoftware.org/isinfo.php)（只有打安装包时才要）
+## 许可证
 
-```powershell
-# 只编译
-.\_cyrene\build-cyrene.ps1
+![GPL-v3](https://www.gnu.org/graphics/gplv3-127x51.png)
 
-# 编译 + 打安装包 + 打增量包
-.\_cyrene\build-cyrene.ps1 -Version 0.68.0-cyrene.8
+## 问题反馈
 
-# 再顺手传到 GitHub Release（需要已登录的 gh）
-.\_cyrene\build-cyrene.ps1 -Version 0.68.0-cyrene.9 -Publish
-```
-
-产物在 `_cyrene\dist\`。
-
-编译本身还是上游那套：
-
-```powershell
-dotnet build BetterGenshinImpact\BetterGenshinImpact.csproj -c Release
-```
-
----
-
-## 目录说明
-
-```
-BetterGenshinImpact\            主程序
-  View\Pages\                   各个页面（文案与布局都在这里改）
-  Resources\Themes\CyreneTheme.xaml   昔涟主题的配色与控件样式
-  Resources\Images\             背景、横幅、图标
-  Service\CyreneThemeService.cs 主题应用与皮肤切换
-Fischless.*\                    截图、输入、热键等底层库
-Build\                          打包工具
-Test\                           单元测试
-docs\                           文档与截图（上游说明见 docs\上游README.md）
-_cyrene\                        改版自己的构建脚本、安装脚本、素材生成脚本
-```
-
----
-
-## 常见问题
-
-**脚本仓库拉不下来**
-
-先看 `配置 → 网络与代理` 是不是“跟随系统代理”。拉取会先直连、失败再走代理；两个都不通时，把仓库地址换成自己的镜像即可。
-
-**背景想换成别的图**
-
-`配置 → 主窗口自定义背景` 打开，选图；透明度在同一张卡片里调。想彻底替换内置图，换掉 `Resources\Images\cyrene-background.jpg` 与 `banner.jpg` 后重新编译（两张图都是 1920 宽）。
-
-**语音不响**
-
-语音服务（GPT-SoVITS）没在本机 9880 端口运行时会静默跳过，这是设计如此，不是坏了。
-
----
-
-## 许可与声明
-
-- 本改版基于 [better-genshin-impact](https://github.com/babalae/better-genshin-impact)，遵循上游的 **GPL-3.0**，源码在此完整公开。
-- 仅个人自用，不对任何第三方收费、不代练、不承诺任何效果。
-- 使用自动化工具存在账号风险，请自行判断；本仓库不为任何封号、损失负责。
-- 与米哈游、HoYoverse 无任何关联。
-
----
-
-<div align="center">
-往昔的涟漪会一直在这里，明天见。
-</div>
+提 [Issue](https://github.com/babalae/better-genshin-impact/issues) 或 QQ群[1130033946](https://qm.qq.com/q/BeAhBCX67e)

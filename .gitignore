@@ -61,10 +61,11 @@ __pycache__/
 # Claude
 .claude/*
 
-# ===== 昔涟版（CCL 同类，私人自用改版）=====
+# 昔涟版：构建产物与个人运行数据不进源码仓库
 _cyrene/dist/
 _cyrene/out/
 _cyrene/repo/
 User/
 *.log
 *.pdb
+*.patch.tmp
