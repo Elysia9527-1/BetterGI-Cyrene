@@ -105,7 +105,7 @@ BetterGenshinImpact\            主程序
 Fischless.*\                    截图、输入、热键等底层库
 Build\                          打包工具
 Test\                           单元测试
-Docs\                           文档与截图（上游说明见 Docs\上游README.md）
+docs\                           文档与截图（上游说明见 docs\上游README.md）
 _cyrene\                        改版自己的构建脚本、安装脚本、素材生成脚本
 ```
 
